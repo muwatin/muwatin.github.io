@@ -1470,6 +1470,8 @@ body[data-lang="en"] .books-track { direction: ltr; }
   box-shadow: 0 2px 6px rgba(30, 27, 23, 0.18);
   transform: translateY(-50%);
   transition: opacity 0.2s ease, background 0.2s ease;
+  direction: ltr;              /* Arabic text would mirror ‹ › and make them point inward */
+  unicode-bidi: isolate;
 }
 .books-arrow:hover { background: var(--cream); }
 .books-arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
