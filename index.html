@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/tajawal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=97">
+  <link rel="stylesheet" href="styles.css?v=99">
 </head>
 <body data-lang="ar">
 
@@ -228,6 +228,10 @@
         <p class="lede">On the conference, some of Muwatin’s publication will be available for sale at special price with a 20% reduction. An additional 20% reduction will be made for students (presenting a student card). The books on sale include latest Muwatin publications</p>
       </div>
 
+      <div class="books-strip">
+      <!-- Tiny arrows for mouse users (a plain wheel scrolls the page, not the strip); each hides at its end -->
+      <button type="button" class="books-arrow books-arrow-left" data-dir="-1" aria-label="تمرير لليسار / Scroll left">&lsaquo;</button>
+      <button type="button" class="books-arrow books-arrow-right" data-dir="1" aria-label="تمرير لليمين / Scroll right">&rsaquo;</button>
       <ul class="books-track" tabindex="0" aria-label="إصدارات معهد مواطن / Muwatin publications">
         <li><img src="assets/books/book-1.webp" width="380" height="420" loading="lazy" decoding="async" alt="وقع الإبادة في غزّة على مستقبل العالم وقراءة القضيّة الفلسطينيّة — وقائع مؤتمر مواطن الثلاثين"></li>
         <li><img src="assets/books/book-2.webp" width="380" height="420" loading="lazy" decoding="async" alt="التفكير الاستراتيجي في زمن الوحوش العملاقة وحروبها: مكانة الحق وآفاق التحرر — وقائع مؤتمر مواطن السنوي التاسع والعشرين"></li>
@@ -236,6 +240,7 @@
         <li><img src="assets/books/book-5.webp" width="380" height="420" loading="lazy" decoding="async" alt="الاقتصاد السياسي للهيمنة والتحرر في فلسطين — وقائع مؤتمر مواطن السنوي السابع والعشرين"></li>
         <li><img src="assets/books/book-6.webp" width="380" height="420" loading="lazy" decoding="async" alt="متى تعود الابتسامة إلى عالمنا؟ — وقائع مؤتمر مواطن السنوي السادس والعشرين"></li>
       </ul>
+      </div>
     </section>
   </main>
 
@@ -274,6 +279,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=122"></script>
+  <script src="main.js?v=124"></script>
 </body>
 </html>

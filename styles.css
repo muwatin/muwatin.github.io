@@ -1436,6 +1436,7 @@ body[data-lang="en"] [data-i18n="ar"] { display: none !important; }
 body[data-lang="ar"] .books-track { direction: rtl; }
 body[data-lang="en"] .books-track { direction: ltr; }
 .books-track li { flex: 0 0 auto; scroll-snap-align: start; }
+.books-track li:last-child { scroll-snap-align: start end; }   /* so the very end is a resting point too */
 .books-track img {
   display: block;
   width: auto;
@@ -1447,6 +1448,36 @@ body[data-lang="en"] .books-track { direction: ltr; }
 }
 .books-track img:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(30, 27, 23, 0.28); }
 .books-track:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+/* Tiny ‹ › at the two ends of the strip, for a mouse; centred on the covers (the track's padding is
+   22px above, 38px below). Physical left / right in both languages. main.js hides each at its end. */
+.books-strip { position: relative; }
+.books-arrow {
+  position: absolute;
+  top: calc(50% - 8px);
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(247, 242, 232, 0.85);
+  color: var(--ink);
+  font: 400 22px/1 system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(30, 27, 23, 0.18);
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.books-arrow:hover { background: var(--cream); }
+.books-arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.books-arrow-left { left: max(8px, 2vw); }
+.books-arrow-right { right: max(8px, 2vw); }
+.books-arrow[hidden] { display: grid; opacity: 0; pointer-events: none; }
+/* Touch screens swipe; the arrows are only for a mouse */
+@media (hover: none), (pointer: coarse) { .books-arrow { display: none !important; } }
 
 @media (max-width: 640px) {
   #activities.block { padding: 36px 0 32px; }

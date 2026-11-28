@@ -1438,7 +1438,29 @@ initAccordions(document);
     const fade = Math.min(140, track.clientWidth * 0.1) + "px";
     track.style.setProperty("--fade-left", atLeft ? "0px" : fade);
     track.style.setProperty("--fade-right", atRight ? "0px" : fade);
+    if (arrowLeft) arrowLeft.hidden = atLeft;
+    if (arrowRight) arrowRight.hidden = atRight;
   };
+  // The tiny ‹ › arrows move the strip to the next cover's snap position (the covers snap at their start
+  // edge: left in English, right in Arabic). data-dir is physical: -1 shows what is to the left, 1 to the right.
+  const strip = track.closest(".books-strip");
+  const arrowLeft = strip && strip.querySelector(".books-arrow-left");
+  const arrowRight = strip && strip.querySelector(".books-arrow-right");
+  [arrowLeft, arrowRight].forEach((btn) => btn && btn.addEventListener("click", () => {
+    const dir = Number(btn.dataset.dir);
+    const cs = getComputedStyle(track);
+    const rtl = cs.direction === "rtl";
+    const box = track.getBoundingClientRect();
+    const anchor = rtl ? box.right - (parseFloat(cs.scrollPaddingRight) || 0) : box.left + (parseFloat(cs.scrollPaddingLeft) || 0);
+    const deltas = [...track.children].map((li) => {
+      const r = li.getBoundingClientRect();
+      return (rtl ? r.right : r.left) - anchor;
+    });
+    const ahead = deltas.filter((d) => d * dir > 4);
+    if (!ahead.length) return;
+    const d = dir > 0 ? Math.min(...ahead) : Math.max(...ahead);
+    track.scrollBy({ left: d });
+  }));
   // Cover height: whatever lets the whole section (heading, text, covers) fit the screen under the top
   // bar, between 170px and the covers' own 380px; on a phone, narrow enough that the next cover peeks in.
   const section = track.closest("section");
