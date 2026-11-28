@@ -207,7 +207,8 @@ const OTHER_PARTICIPANTS = [
 // People kept off the page for now: no participant card, and their name is left out wherever their paper
 // is listed (Abstracts, the abstract popup, the Programme). Their paper and entries stay. Delete the
 // name from this list to show them again.
-const HIDDEN = new Set(['Bram J. De Smet']);
+// رفعت قسيس withdrew from the conference (2026-11-28); his co-authored paper stays under Munther Isaac.
+const HIDDEN = new Set(['Bram J. De Smet', 'رفعت قسيس']);
 const ALL_ENTRIES = [
   ...OTHER_PARTICIPANTS.map((name) => ({ id: null, name, lang: 'ar', noPaper: true })), // listed first (hosts)
   ...ABSTRACTS,
