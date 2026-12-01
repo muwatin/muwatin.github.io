@@ -529,11 +529,23 @@ footer.site-footer {
   z-index: 1;
   padding: 24px 8vw;
   background: #1F2B26;
-  border-top: 6px solid #C9C9C9;
   color: #E6E3DC;
   font-size: 14px;
   line-height: 1.7;
 }
+/* The gray band on top of the footer, carrying the NORHED II funding line */
+.footer-funding {
+  margin: -24px -8vw 24px;
+  padding: 7px 3vw;
+  background: #C9C9C9;
+  color: #3A3A3A;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.footer-funding p { margin: 0; }
+.footer-funding a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.footer-funding a:hover { color: #1F2B26; }
 .footer-inner {
   display: grid;
   grid-template-columns: auto 1fr auto;
