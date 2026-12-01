@@ -975,7 +975,7 @@ const bioFor = (p, lang) => {
         { time: '14:00', chair: 'Rahaf Salahat',
           ar: { label: 'الجلسة الخامسة:', title: 'وقائع تضامنيّة', chairLabel: 'رئيسة الجلسة:' },
           en: { label: 'Session V:', title: 'Acts of Solidarity', chairLabel: 'Chair:' },
-          papers: ['checa-hidalgo', 'habboob-hindi', 'ishaq-qassis', 'tamimi'] },
+          papers: ['habboob-hindi', 'checa-hidalgo',  'ishaq-qassis', 'tamimi'] },
       ],
     },
   ];
