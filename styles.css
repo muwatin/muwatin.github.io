@@ -1632,6 +1632,10 @@ a.attend-detail:hover,
    margin (not a flex gap) so the two halves are identical and the loop never jumps. */
 #activities .act-row-books .act-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
 .books-marquee {
+  /* Laid out left to right whichever language the page is in. In Arabic the page is RTL, which
+     puts a max-content track's right edge at the strip's right edge: the row then begins off to
+     the left, and the drift carries it further out until the strip is empty. */
+  direction: ltr;
   overflow: hidden;
   width: 100%;
   margin-top: 28px;
