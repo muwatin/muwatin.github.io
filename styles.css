@@ -87,7 +87,11 @@
   --gold-light: #E6BF6E;
   --gold-deep: #8C5F10; /* gold for text on light backgrounds (4.2:1 on sand) */
   --sand: #E9DDC8;
-  --blush: #EFDAD5; /* accompanying activities sit on this rose */
+  --stone: #E9E4DA; /* the accompanying activities: a quiet warm grey the covers and the logo sit on */
+  --rule-soft: rgba(30, 27, 23, 0.13); /* the one hairline between two activities */
+  --shadow-picture: 0 14px 32px rgba(30, 27, 23, 0.24);
+  --shadow-cover: 0 8px 20px rgba(30, 27, 23, 0.22);
+  --shadow-cover-lift: 0 16px 30px rgba(30, 27, 23, 0.3);
   /* Swap this stack when Muwatin's preferred display font is available */
   /* Depth for the pictures in the accompanying activities */
   --shadow-cover: 0 8px 18px rgba(30, 27, 23, 0.22);
@@ -1520,133 +1524,118 @@ a.attend-detail:hover,
 /* ================================================================
    Accompanying activities
    ----------------------------------------------------------------
-   Three activities, each shown in whatever it actually has. The book
-   fair has the covers, so they run the full width of the screen and
-   drift. The exhibition has its poster, so the poster takes one side
-   and the text sits beside it. The kiosk has neither yet, so it stays
-   a centred column; when the Right to Education logo arrives it takes
-   the side the poster has, and the block becomes a grid like it.
-   Rose ground: the one section that is not the conference itself.
-   No rules anywhere — space does the separating.
+   Three rows that open. Closed, the three of them and the heading sit
+   on one screen; open, a row gives its whole description and whatever
+   it has to show — the covers for the book fair, the campaign's logo
+   for the kiosk, the poster for the exhibition. One hairline between
+   one activity and the next, none above the first or below the last.
+   A quiet warm grey ground: the covers are white, maroon and red and
+   the logo is red and black, and all of them need light behind them.
    ================================================================ */
 #activities.block {
-  background: var(--blush);
-  padding: 80px 0 88px;
+  background: var(--stone);
+  padding: 88px 0 96px;
   scroll-margin-top: 72px;
 }
 #activities > [data-i18n] { padding-inline: 8vw; }
-#activities h2 {
-  font-size: clamp(26px, 2.6vw, 38px);
-  margin-bottom: 0.35em;
-  text-wrap: balance;
-}
+#activities h2 { margin-bottom: 0.35em; text-wrap: balance; }
 #activities h2,
 #activities .lede { text-align: center; margin-inline: auto; }
 #activities .lede { max-width: 720px; margin-bottom: 0; }
 
-#activities .act-cards {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(56px, 5vw, 80px);
-  margin: 48px 8vw 0;
+#activities .act-rows {
+  counter-reset: act;
+  margin: 44px 0 0;
   padding: 0;
   list-style: none;
 }
-#activities .act-card { display: flex; flex-direction: column; }
-/* each activity runs the full width, so its text keeps a readable column */
-#activities .act-card > [data-i18n] { max-width: 68ch; margin-inline: auto; }
+#activities .act-row { counter-increment: act; }
+/* the heading and the text keep the measure; the covers below them do not */
+#activities .act-head,
+#activities .act-body { width: min(1120px, 84vw); margin-inline: auto; }
+/* the only rule in the section, and only between one activity and the next */
+#activities .act-row + .act-row > .act-head { border-top: 1px solid var(--rule-soft); }
 
-#activities .act-title {
-  margin: 0 0 20px;
-  text-align: center;
-  font-family: var(--font-display);
+/* ---- The row itself: the activity's name, and a plus that turns into a cross ------------- */
+#activities .act-head { margin-block: 0; }
+#activities .act-trigger {
+  width: 100%;
+  align-items: baseline;
+  gap: clamp(16px, 1.8vw, 32px);
+  padding: 32px 0 28px;
   font-weight: 900;
-  font-size: clamp(24px, 2.4vw, 34px);
-  line-height: 1.3;
+  font-size: clamp(22px, 2.3vw, 33px);
+  line-height: 1.25;
   color: var(--wine);
   text-wrap: balance;
-  overflow-wrap: break-word;
-  min-width: 0;
+  transition: color 0.25s ease;
 }
-#activities .act-text { margin: 0 0 1em; font-size: 16px; line-height: 1.8; }
-#activities .act-text:last-child { margin-bottom: 0; }
-/* the paragraph that is always there opens the activity, so it is set a step
-   above the ones waiting behind «المزيد» */
-#activities .act-card > [data-i18n] > .act-text { font-size: 18px; line-height: 1.85; }
-#activities .act-rest { padding-top: 4px; }
-
-/* ---- "More": the page's own disclosure control, a plus that turns into a cross -----------
-   .act-more also carries .accordion-trigger, so the panel, the keyboard focus ring and the
-   reduced-motion rule are the ones the programme and the concept note already use. */
-#activities .act-more {
-  width: fit-content;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 20px auto 0;
-  padding: 4px 0;
-  font-family: var(--font-display);
+/* the three activities are counted, because the line above them says there are three */
+#activities .act-trigger::before {
+  content: counter(act, decimal-leading-zero);
+  flex: 0 0 auto;
+  font-size: clamp(16px, 1.35vw, 20px);
   font-weight: 700;
-  font-size: 16px;
-  color: var(--wine);
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-deep);
 }
-#activities .act-more::after {
-  content: "+";
-  margin-inline-start: 0;
-  font-size: 22px;
+#activities .act-trigger::after {
+  font-size: clamp(26px, 2vw, 32px);
+  color: var(--gold-deep);
 }
-#activities .act-more:hover {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--wine-faint);
-}
-#activities .act-more .act-less { display: none; }
-#activities .act-more[aria-expanded="true"] .act-less { display: inline; }
-#activities .act-more[aria-expanded="true"] .act-more-label { display: none; }
+#activities .act-trigger:hover { color: var(--gold-deep); }
+#activities .act-trigger[aria-expanded="true"] { color: var(--gold-deep); }
 
-/* ---- Pictures ---------------------------------------------------------------------------- */
-#activities .act-figure { margin: 0 auto 24px; }
+/* ---- What the row shows when it is open --------------------------------------------------
+   The picture leads, so it sits on the right in Arabic and on the left in English. The book
+   fair has no side picture: its covers want the whole width, so that row is one column. */
+#activities .act-body {
+  display: grid;
+  grid-template-columns: clamp(165px, 22vw, 290px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3.5vw, 52px);
+  padding: 2px 0 44px;
+}
+#activities .act-text { margin: 0 0 1em; font-size: 17px; line-height: 1.85; color: var(--muted); }
+/* the paragraph that opens an activity carries it, so it is set larger and in full ink */
+#activities .act-text:first-child {
+  margin-bottom: 1.1em;
+  font-size: clamp(19px, 1.55vw, 23px);
+  line-height: 1.65;
+  color: var(--ink);
+}
+#activities .act-text:last-child { margin-bottom: 0; }
+#activities .act-figure { order: -1; margin: 4px 0 0; }
 #activities .act-figure img {
   display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 320px;
-  border-radius: 4px;
-  box-shadow: var(--shadow-poster);
-}
-
-/* ---- The visual exhibition: the poster one side, its text the other ----------------------
-   One grid, two columns. Both languages are children of the same item, but the hidden one is
-   display:none, so only the visible text ever takes the second column. The poster leads,
-   which puts it on the right in Arabic and on the left in English. */
-#activities .act-card-poster {
-  display: grid;
-  grid-template-columns: clamp(200px, 24vw, 312px) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(28px, 4vw, 56px);
-  max-width: 1060px;
-  margin-inline: auto;
-}
-#activities .act-card-poster > [data-i18n] { max-width: none; margin-inline: 0; }
-#activities .act-card-poster .act-title { text-align: start; }
-#activities .act-card-poster .act-more { margin-inline: 0; }
-#activities .act-card-poster .act-figure { order: -1; margin: 4px 0 0; }
-#activities .act-card-poster .act-figure img {
   width: 100%;
-  max-height: none;
-  transform: rotate(-1.2deg);   /* a poster pinned up, not a thumbnail */
+  height: auto;
+  border-radius: 4px;
+  box-shadow: var(--shadow-picture);
 }
+/* the exhibition's poster, pinned up rather than filed away */
+#activities .act-row-exhibition .act-figure img { transform: rotate(-1.2deg); }
+/* the campaign's logo is artwork on a transparent ground: no paper under it, no shadow */
+#activities .act-logo img {
+  max-width: 246px;
+  margin-inline: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* a logo this small has no business indenting a column of text: it goes on top, centred */
+#activities .act-row-kiosk .act-body { grid-template-columns: minmax(0, 1fr); }
+#activities .act-row-kiosk .act-figure { margin: 4px auto 32px; }
 
 /* ---- The covers, drifting ----------------------------------------------------------------
    main.js duplicates the six covers and moves the row itself, frame by frame, so it can be
    dragged either way; hovering or tabbing in stops it. Each cover carries its own trailing
    margin (not a flex gap) so the two halves are identical and the loop never jumps. */
-#activities .act-card-books .books-marquee { margin-inline: -8vw; }
+#activities .act-row-books .act-body { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
 .books-marquee {
   overflow: hidden;
+  width: 100%;
   margin-top: 28px;
-  padding: 24px 0 32px;
+  padding: 20px 0 36px;
   touch-action: pan-y;
   cursor: grab;
   user-select: none;
@@ -1661,34 +1650,36 @@ a.attend-detail:hover,
   direction: ltr;   /* the covers are pictures; one direction keeps the loop seamless */
   will-change: transform;
 }
-.books-track li { flex: 0 0 auto; margin-inline-end: clamp(20px, 2vw, 32px); }
+.books-track li { flex: 0 0 auto; margin-inline-end: clamp(18px, 2vw, 28px); }
 .books-track img {
   display: block;
   width: auto;
-  height: clamp(240px, 26vw, 360px);
+  height: clamp(215px, 23vw, 300px);
   border-radius: 4px;
   box-shadow: var(--shadow-cover);
   user-select: none;
   -webkit-user-drag: none;
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
 }
-.books-track img:hover { transform: translateY(-4px); box-shadow: var(--shadow-cover-lift); }
+.books-track img:hover { transform: translateY(-5px); box-shadow: var(--shadow-cover-lift); }
 .books-marquee.is-dragging .books-track img { transition: none; }
 
-@media (max-width: 900px) {
-  #activities .act-cards { margin-inline: 6vw; gap: 48px; }
-  #activities .act-card-books .books-marquee { margin-inline: -6vw; }
-}
 @media (max-width: 760px) {
-  #activities .act-card-poster { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  #activities .act-card-poster .act-figure { max-width: 288px; margin-inline: auto; margin-block: 0 4px; }
-  #activities .act-card-poster .act-title { text-align: center; }
-  #activities .act-card-poster .act-more { margin-inline: auto; }
+  #activities .act-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-bottom: 36px;
+  }
+  #activities .act-figure { max-width: 268px; margin-inline: auto; }
+  #activities .act-logo img { max-width: 220px; }
 }
 @media (max-width: 640px) {
-  #activities.block { padding: 56px 0 60px; }
-  #activities .act-card > [data-i18n] > .act-text { font-size: 17px; }
-  .books-track li { margin-inline-end: 16px; }
+  #activities.block { padding: 60px 0 64px; }
+  #activities .act-head,
+  #activities .act-body { width: 86vw; }
+  #activities .act-trigger { padding: 24px 0 20px; gap: 12px; }
+  #activities .act-text { font-size: 16px; }
+  .books-track li { margin-inline-end: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .books-track img { transition: none; }

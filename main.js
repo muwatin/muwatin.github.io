@@ -33,7 +33,13 @@ const initAccordions = (root = document) => {
     if (trigger.dataset.bound) return;
     trigger.dataset.bound = '1';
     trigger.addEventListener('click', () => {
-      const panel = trigger.nextElementSibling;
+      const sibling = trigger.nextElementSibling;
+      // The activities wrap their trigger in an <h3> for the heading outline, so the panel is the
+      // heading's sibling, not the button's. Everywhere else the panel follows the button directly.
+      const panel = sibling && sibling.classList.contains('accordion-panel')
+        ? sibling
+        : trigger.parentElement && trigger.parentElement.nextElementSibling;
+      if (!panel) return;
       const open = trigger.getAttribute('aria-expanded') === 'true';
       trigger.setAttribute('aria-expanded', String(!open));
       panel.classList.toggle('open', !open);
@@ -1446,6 +1452,8 @@ initAccordions(document);
   const measure = () => { half = track.scrollWidth / 2; };
   measure();
   window.addEventListener("resize", measure);
+  // The row the covers live in starts closed, so they are measured again the moment it opens
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(marquee);
   track.querySelectorAll("img").forEach((img) => img.addEventListener("load", measure, { once: true }));
 
   let offset = 0;
