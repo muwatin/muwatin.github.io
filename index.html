@@ -23,7 +23,7 @@
   <link rel="preload" href="assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/tajawal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=100">
+  <link rel="stylesheet" href="styles.css?v=109">
 </head>
 <body data-lang="ar">
 
@@ -83,7 +83,7 @@
             <a class="attend-icons" href="https://www.google.com/maps?q=31.959278,35.182583" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z"/></svg>
             </a>
-            <a class="attend-label" href="https://www.google.com/maps?q=31.959278,35.182583" target="_blank" rel="noopener"><span data-i18n="ar">جامعة بيرزيت،</span><span data-i18n="en" lang="en" dir="ltr">Birzeit University,</span></a>
+            <a class="attend-label attend-map" href="assets/campus-map.jpg"><span data-i18n="ar">جامعة بيرزيت،</span><span data-i18n="en" lang="en" dir="ltr">Birzeit University,</span></a>
             <a class="attend-detail" href="https://www.google.com/maps?q=31.959278,35.182583" target="_blank" rel="noopener"><span data-i18n="ar">معهد مواطن،<br>قاعة 243</span><span data-i18n="en" lang="en" dir="ltr">Muwatin Institute,<br>Hall 243</span></a>
           </li>
           <li class="attend-item">
@@ -232,27 +232,88 @@
     <section id="activities" class="block reveal">
       <div data-i18n="ar">
         <h2>النشاطات المرافقة</h2>
-        <p class="lede">يتم في باحة المعرض بيع بعض منشورات بأسعار خاصة تشمل خصم 20% وخصم إضافي 20% لمن يحمل بطاقة طالب. من ضمن الكتب المعروضة أحدث منشورات المعهد:</p>
+        <p class="lede">ثلاثة نشاطات ترافق المؤتمر على مدى يوميه في حرم جامعة بيرزيت.</p>
       </div>
       <div data-i18n="en" lang="en" dir="ltr">
         <h2>Accompanying Activities</h2>
-        <p class="lede">On the conference, some of Muwatin’s publication will be available for sale at special price with a 20% reduction. An additional 20% reduction will be made for students (presenting a student card). The books on sale include latest Muwatin publications</p>
+        <p class="lede">Three activities run alongside the conference over its two days at Birzeit University.</p>
       </div>
 
-      <div class="books-strip">
-      <!-- Tiny arrows for mouse users (a plain wheel scrolls the page, not the strip); each hides at its end -->
-      <button type="button" class="books-arrow books-arrow-left" data-dir="-1" aria-label="تمرير لليسار / Scroll left">&lsaquo;</button>
-      <button type="button" class="books-arrow books-arrow-right" data-dir="1" aria-label="تمرير لليمين / Scroll right">&rsaquo;</button>
-      <ul class="books-track" tabindex="0" aria-label="إصدارات معهد مواطن / Muwatin publications">
-        <li><img src="assets/books/book-1.webp" width="380" height="420" loading="lazy" decoding="async" alt="وقع الإبادة في غزّة على مستقبل العالم وقراءة القضيّة الفلسطينيّة — وقائع مؤتمر مواطن الثلاثين"></li>
-        <li><img src="assets/books/book-2.webp" width="380" height="420" loading="lazy" decoding="async" alt="التفكير الاستراتيجي في زمن الوحوش العملاقة وحروبها: مكانة الحق وآفاق التحرر — وقائع مؤتمر مواطن السنوي التاسع والعشرين"></li>
-        <li><img src="assets/books/book-3.webp" width="380" height="420" loading="lazy" decoding="async" alt="العدالة الانتقالية: قضايا وتحديات — بابلو دي غريف"></li>
-        <li><img src="assets/books/book-4.webp" width="380" height="420" loading="lazy" decoding="async" alt="فاعلو التغيير المجتمعي: تضييق مساحات العمل واستراتيجيات الصمود — وقائع مؤتمر مواطن السنوي الثامن والعشرين"></li>
-        <li><img src="assets/books/book-7.jpeg" width="380" height="420" loading="lazy" decoding="async" alt="التعلم و التعليم في سياق استعماري"></li>
-        <li><img src="assets/books/book-8.jpeg" width="380" height="420" loading="lazy" decoding="async" alt="الفساد السياسي — وقائع مؤتمر مواطن السنوي الرابع والعشرين"></li>
-
+      <ul class="act-cards">
+        <li class="act-card act-card-books">
+          <div data-i18n="ar">
+            <h3 class="act-title">معرض الكتاب</h3>
+            <p class="act-text">يتم في باحة المعرض بيع بعض منشورات بأسعار خاصة تشمل خصم 20% وخصم إضافي 20% لمن يحمل بطاقة طالب. من ضمن الكتب المعروضة أحدث منشورات المعهد:</p>
+          </div>
+          <div data-i18n="en" lang="en" dir="ltr">
+            <h3 class="act-title">Book fair</h3>
+            <p class="act-text">On the conference, some of Muwatin’s publication will be available for sale at special price with a 20% reduction. An additional 20% reduction will be made for students (presenting a student card). The books on sale include latest Muwatin publications</p>
+          </div>
+          <div class="books-marquee">
+        <ul class="books-track" aria-label="إصدارات معهد مواطن / Muwatin publications">
+          <li><img src="assets/books/book-1.webp" width="380" height="420" loading="lazy" decoding="async" alt="وقع الإبادة في غزّة على مستقبل العالم وقراءة القضيّة الفلسطينيّة — وقائع مؤتمر مواطن الثلاثين"></li>
+          <li><img src="assets/books/book-2.webp" width="380" height="420" loading="lazy" decoding="async" alt="التفكير الاستراتيجي في زمن الوحوش العملاقة وحروبها: مكانة الحق وآفاق التحرر — وقائع مؤتمر مواطن السنوي التاسع والعشرين"></li>
+          <li><img src="assets/books/book-3.webp" width="380" height="420" loading="lazy" decoding="async" alt="العدالة الانتقالية: قضايا وتحديات — بابلو دي غريف"></li>
+          <li><img src="assets/books/book-4.webp" width="380" height="420" loading="lazy" decoding="async" alt="فاعلو التغيير المجتمعي: تضييق مساحات العمل واستراتيجيات الصمود — وقائع مؤتمر مواطن السنوي الثامن والعشرين"></li>
+          <li><img src="assets/books/book-7.jpeg" width="380" height="420" loading="lazy" decoding="async" alt="التعلم و التعليم في سياق استعماري"></li>
+          <li><img src="assets/books/book-8.jpeg" width="380" height="420" loading="lazy" decoding="async" alt="الفساد السياسي — وقائع مؤتمر مواطن السنوي الرابع والعشرين"></li>
+        </ul>
+      </div>
+        </li>
+        <li class="act-card">
+          <div data-i18n="ar">
+            <h3 class="act-title">كُشك المعلومات: حملة الحق في التعليم</h3>
+            <p class="act-text">يواجه التعليم العالي الفلسطيني استهدافاً ممنهجاً من قبل الاحتلال الإسرائيلي، تصاعد بصورة غير مسبوقة منذ بدء الإبادة الجماعية على قطاع غزة في تشرين الأول/أكتوبر 2023. وقد تجلّى ذلك في تدمير الجامعات والمؤسسات التعليمية والبحثية، واستهداف الطلبة والأكاديميين، وتقويض البنية التحتية لإنتاج المعرفة وتداولها، في سياق ما يُعرف بـ الإبادة المعرفية (Scholasticide).</p>
+            <button class="act-more accordion-trigger" type="button" aria-expanded="false"><span class="act-more-label">المزيد</span><span class="act-less">أقل</span></button>
+            <div class="accordion-panel"><div class="accordion-inner">
+              <div class="act-rest">
+              <p class="act-text">وفي باقي جامعات الوطن، تتواصل الانتهاكات من خلال اقتحام الجامعات، واعتقال الطلبة والأكاديميين، وتقييد الحركة والتنقل، بما يعرقل العملية التعليمية ويهدد استمرارية مؤسسات التعليم العالي والحرية الأكاديمية.</p>
+              <p class="act-text">يقدم هذا الكُشك حقائق وأرقاماً توثق الانتهاكات الإسرائيلية بحق التعليم العالي الفلسطيني، مع التركيز على تجربة جامعة بيرزيت، ويسعى إلى تعزيز الوعي بالحق في التعليم والحرية الأكاديمية، وتوسيع آفاق التضامن والمناصرة دولياً.</p>
+              <p class="act-text">ويندرج هذا النشاط ضمن رسالة حملة الحق في التعليم، التي تأسست عام 1988، وتعمل على رصد وتوثيق الانتهاكات والحشد والمناصرة، انطلاقاً من نهج التغيير من أسفل إلى أعلى، من خلال تمكين الطلبة والأكاديميين من قيادة جهود التضامن والعمل الجماعي، وبناء شبكات دعم ومناصرة محلية ودولية للدفاع عن الحق في التعليم والحرية الأكاديمية في فلسطين.</p>
+            </div>
+            </div></div>
+          </div>
+          <div data-i18n="en" lang="en" dir="ltr">
+            <h3 class="act-title">Information Kiosk: Right to Education Campaign</h3>
+            <p class="act-text">Palestinian higher education is facing systematic attacks by the Israeli occupation, escalating dramatically since the beginning of the genocide in Gaza in October 2023. These attacks have involved the destruction of universities and research institutions, the targeting of students and academics, and the dismantling of the infrastructure necessary for knowledge production and dissemination, in what is widely referred to as scholasticide.</p>
+            <button class="act-more accordion-trigger" type="button" aria-expanded="false"><span class="act-more-label">More</span><span class="act-less">Less</span></button>
+            <div class="accordion-panel"><div class="accordion-inner">
+              <div class="act-rest">
+              <p class="act-text">Across other Palestinian universities, violations continue through military raids on universities, the arrest of students and academics, and restrictions on movement, disrupting academic life and threatening the continuity of higher education institutions and academic freedom.</p>
+              <p class="act-text">This information kiosk presents facts and figures documenting Israeli violations of Palestinian higher education, with a particular focus on Birzeit University. It aims to raise awareness of the right to education and academic freedom, while expanding opportunities for international solidarity and advocacy.</p>
+              <p class="act-text">The kiosk reflects the mission of the Right to Education Campaign, established in 1988. Through documentation, mobilisation, and advocacy, the Campaign adopts a bottom-up approach to social change, empowering students, academics, to lead collective action, strengthen solidarity networks, and build local and international support for the right to education and academic freedom in Palestine.</p>
+            </div>
+            </div></div>
+          </div>
+        </li>
+        <li class="act-card act-card-poster">
+          <div data-i18n="ar">
+            <h3 class="act-title">ذاكرة التضامن: رحلة عبر مسارات النضال المشترك</h3>
+            <p class="act-text">في موازاة ما يثيره المؤتمر بمداخلاته ونقاشاته، يعمل المعرض البصري على تقديم وقائع أرشيفية تشير إلى موضوع المؤتمر – التضامن، وتقدم هذه الوقائع حجة دامغة على أن التضامن لا يُختزل في كونه تعبيراً أخلاقياً أو عاطفياً آنياً مع الضحية. ويوثّق المعرض مكانة القضية الفلسطينية بصفتها فضاء للتقاطع بين نضالات التحرر العالمية، كما يعري العلاقة بين الرأسمالية والمشاريع الاستعمارية.</p>
+            <button class="act-more accordion-trigger" type="button" aria-expanded="false"><span class="act-more-label">المزيد</span><span class="act-less">أقل</span></button>
+            <div class="accordion-panel"><div class="accordion-inner">
+              <div class="act-rest">
+              <p class="act-text">يتألف المعرض من مجموعة من الملصقات السياسية والمنشورات، والوثائق البصرية، وهي انعكاس بصري أٌنتج في سياق عمليات التحرر ليشكّل أدوات للتعبئة الجماهيرية بلغة بصرية جمعية، تتجاوز الحدود المكانية، لتغدو وسائط نضالية فاعلة تعمل على ترجمة التضامن من فكرة مجردة إلى ممارسة سياسية ذات محتوى أخلاقي، يحاكي هدفاً مشتركاً في مواجهة منظومة الهيمنة والاستعمار.</p>
+              <p class="act-text">لا يقتصر الهدف من المعرض على استحضار الذاكرة البصرية للتضامن، بل يعرض آلية نضالية مستدامة وقابلة للتطور، فهي قادرة على استيعاب الأزمات المتشابكة في حقبة ما بعد النيوليبرالية، وتوحيد القوى المناهضة للهيمنة، بهدف إعادة صياغة النظام العالمي على أسس العدالة والتحرر.</p>
+            </div>
+            </div></div>
+          </div>
+          <div data-i18n="en" lang="en" dir="ltr">
+            <h3 class="act-title">Legacy of Solidarity: A Journey Through Paths of Shared Struggle</h3>
+            <p class="act-text">Running parallel to the inputs and discussions of the conference, this visual exhibition presents archival evidence centered on the theme of solidarity. These materials offer a compelling argument that solidarity cannot be reduced to a mere moral sentiment or an ephemeral emotional response toward a victim. The exhibition documents the significance of the Palestinian cause as a point of convergence for global liberation struggles, while also exposing the intrinsic link between capitalism and colonial projects.</p>
+            <button class="act-more accordion-trigger" type="button" aria-expanded="false"><span class="act-more-label">More</span><span class="act-less">Less</span></button>
+            <div class="accordion-panel"><div class="accordion-inner">
+              <div class="act-rest">
+              <p class="act-text">The exhibition comprises a collection of political posters, publications, and visual documents—artifacts produced within the context of liberation movements to serve as tools for mass mobilization. Employing a collective visual language that transcends geographical boundaries, these materials function as active instruments of struggle. They transform solidarity from an abstract concept into a political practice—one rooted in ethical substance and directed toward a common goal: confronting the systems of hegemony and colonialism.</p>
+              <p class="act-text">The exhibition’s purpose extends beyond merely evoking the visual memory of solidarity; it presents a sustainable and evolving mechanism for struggle—one capable of addressing the interconnected crises of the post-neoliberal era and uniting anti-hegemonic forces, with the ultimate goal of reshaping the global order on the foundations of justice and liberation.</p>
+            </div>
+            </div></div>
+          </div>
+          <figure class="act-figure">
+        <img src="assets/exhibition-poster.webp" width="760" height="1156" loading="lazy" decoding="async" alt="ملصق من المعرض البصري | A poster from the visual exhibition: &quot;You can murder a revolutionary but you can&#39;t murder revolution&quot;">
+      </figure>
+    </li>
       </ul>
-      </div>
     </section>
   </main>
 
@@ -295,6 +356,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=125"></script>
+  <script src="main.js?v=132"></script>
 </body>
 </html>

@@ -1423,59 +1423,133 @@ initAccordions(document);
   run();
 })();
 
-// Accompanying activities: the covers are sized to fit the screen, and the strip fades at whichever
-// end still has covers beyond it.
-// scrollLeft runs 0..max in English and -max..0 in Arabic; the fades are physical (left / right).
+// Accompanying activities: the book covers drift past in one continuous loop, and can be dragged
+// either way to bring round a cover that has not arrived yet. The six covers are duplicated so the
+// end of the row meets its own beginning. main.js moves the row itself, frame by frame, rather than
+// handing it to a CSS animation, because an animation cannot be dragged. Hovering or tabbing in
+// stops the drift; a flick carries on and settles; reduced motion means no drift, drag only.
 (() => {
   const track = document.querySelector(".books-track");
   if (!track) return;
-  const sync = () => {
-    const max = track.scrollWidth - track.clientWidth;
-    const x = track.scrollLeft;
-    const rtl = getComputedStyle(track).direction === "rtl";
-    const atLeft = max <= 4 || (rtl ? x <= -max + 4 : x <= 4);
-    const atRight = max <= 4 || (rtl ? x >= -4 : x >= max - 4);
-    const fade = Math.min(140, track.clientWidth * 0.1) + "px";
-    track.style.setProperty("--fade-left", atLeft ? "0px" : fade);
-    track.style.setProperty("--fade-right", atRight ? "0px" : fade);
-    if (arrowLeft) arrowLeft.hidden = atLeft;
-    if (arrowRight) arrowRight.hidden = atRight;
+  const marquee = track.closest(".books-marquee");
+  const PIXELS_A_SECOND = 22;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  [...track.children].forEach((li) => {
+    const copy = li.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");   // six books to a screen reader, not twelve
+    track.appendChild(copy);
+  });
+  track.querySelectorAll("img").forEach((img) => { img.draggable = false; });
+
+  let half = 0;
+  const measure = () => { half = track.scrollWidth / 2; };
+  measure();
+  window.addEventListener("resize", measure);
+  track.querySelectorAll("img").forEach((img) => img.addEventListener("load", measure, { once: true }));
+
+  let offset = 0;
+  let paused = false;
+  let dragging = false;
+  let lastX = 0;
+  let lastMoveAt = 0;
+  let fling = 0;        // pixels a second left over from a drag
+  let lastFrame = 0;
+
+  const frame = (now) => {
+    const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 0;
+    lastFrame = now;
+    if (!dragging) {
+      if (Math.abs(fling) > 2) {
+        offset += fling * dt;
+        fling *= 0.90;                          // a flick runs on, then settles
+      } else if (!paused && !reduced.matches) {
+        offset -= PIXELS_A_SECOND * dt;         // the slow drift
+      }
+    }
+    if (half > 0) {
+      offset %= half;                           // one copy along is the very same picture
+      if (offset > 0) offset -= half;
+    }
+    track.style.transform = "translateX(" + offset + "px)";
+    requestAnimationFrame(frame);
   };
-  // The tiny ‹ › arrows move the strip to the next cover's snap position (the covers snap at their start
-  // edge: left in English, right in Arabic). data-dir is physical: -1 shows what is to the left, 1 to the right.
-  const strip = track.closest(".books-strip");
-  const arrowLeft = strip && strip.querySelector(".books-arrow-left");
-  const arrowRight = strip && strip.querySelector(".books-arrow-right");
-  [arrowLeft, arrowRight].forEach((btn) => btn && btn.addEventListener("click", () => {
-    const dir = Number(btn.dataset.dir);
-    const cs = getComputedStyle(track);
-    const rtl = cs.direction === "rtl";
-    const box = track.getBoundingClientRect();
-    const anchor = rtl ? box.right - (parseFloat(cs.scrollPaddingRight) || 0) : box.left + (parseFloat(cs.scrollPaddingLeft) || 0);
-    const deltas = [...track.children].map((li) => {
-      const r = li.getBoundingClientRect();
-      return (rtl ? r.right : r.left) - anchor;
-    });
-    const ahead = deltas.filter((d) => d * dir > 4);
-    if (!ahead.length) return;
-    const d = dir > 0 ? Math.min(...ahead) : Math.max(...ahead);
-    track.scrollBy({ left: d });
+  requestAnimationFrame(frame);
+
+  marquee.addEventListener("pointerenter", () => { paused = true; });
+  marquee.addEventListener("pointerleave", () => { paused = false; });
+  marquee.addEventListener("focusin", () => { paused = true; });
+  marquee.addEventListener("focusout", () => { paused = false; });
+
+  marquee.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    fling = 0;
+    lastX = e.clientX;
+    lastMoveAt = e.timeStamp;
+    marquee.classList.add("is-dragging");
+    e.preventDefault();   // dragging the covers must not start selecting the text around them
+    try { marquee.setPointerCapture(e.pointerId); } catch (_) { /* a pointer the browser has let go of */ }
+  });
+  marquee.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    offset += dx;
+    // the flick is how fast the hand was actually moving, in pixels a second, capped so that one
+    // long sweep cannot send the covers spinning
+    const seconds = Math.max(0.008, (e.timeStamp - lastMoveAt) / 1000);
+    lastMoveAt = e.timeStamp;
+    fling = Math.max(-1100, Math.min(1100, dx / seconds));
+  });
+  const release = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    marquee.classList.remove("is-dragging");
+    try { marquee.releasePointerCapture(e.pointerId); } catch (_) { /* the pointer is already gone */ }
+  };
+  marquee.addEventListener("pointerup", release);
+  marquee.addEventListener("pointercancel", release);
+})();
+
+// Campus map: "Birzeit University" in the attend row opens the campus map as a picture, with the
+// conference venue marked on it, rather than sending the reader off the site. Esc, the backdrop and
+// focus handling come from <dialog>; the link still points at the image itself if this never runs.
+(() => {
+  const links = document.querySelectorAll(".attend-map");
+  if (!links.length) return;
+  const TEXT = {
+    ar: { close: "إغلاق", directions: "الاتجاهات على خرائط جوجل", full: "فتح الخريطة في صفحة خاصّة بها", alt: "خريطة حرم جامعة بيرزيت، وعليها موقع قاعة المؤتمر" },
+    en: { close: "Close", directions: "Directions on Google Maps", full: "Open the map on its own page", alt: "Map of the Birzeit University campus with the conference venue marked" },
+  };
+  const uiLang = () => (document.body.dataset.lang === "en" ? "en" : "ar");
+  let dlg = null;
+
+  const fill = () => {
+    const ui = TEXT[uiLang()];
+    dlg.innerHTML = `
+      <button class="profile-close" type="button" aria-label="${ui.close}" title="${ui.close}">×</button>
+      <a class="map-full" href="assets/campus-map.jpg" target="_blank" rel="noopener" title="${ui.full}"><img class="map-image" src="assets/campus-map.jpg" width="641" height="641" alt="${ui.alt}"></a>
+      <a class="map-directions" href="https://www.google.com/maps?q=31.959278,35.182583" target="_blank" rel="noopener">${ui.directions}</a>`;
+    dlg.querySelector(".profile-close").addEventListener("click", () => dlg.close());
+  };
+
+  const open = () => {
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "profile-dialog map-dialog";
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    }
+    fill();
+    if (!dlg.open) dlg.showModal();
+  };
+
+  links.forEach((a) => a.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;  // leave "open in new tab" alone
+    e.preventDefault();
+    open();
   }));
-  // Cover height: whatever lets the whole section (heading, text, covers) fit the screen under the top
-  // bar, between 170px and the covers' own 380px; on a phone, narrow enough that the next cover peeks in.
-  const section = track.closest("section");
-  const topbar = document.querySelector(".topbar");
-  const fit = () => {
-    const pad = (el, side) => parseFloat(getComputedStyle(el)["padding" + side]) || 0;
-    const above = track.getBoundingClientRect().top - section.getBoundingClientRect().top;
-    const free = window.innerHeight - (topbar ? topbar.offsetHeight : 0) - above
-      - pad(track, "Top") - pad(track, "Bottom") - pad(section, "Bottom");
-    track.style.setProperty("--cover-h", Math.round(Math.max(170, Math.min(380, window.innerWidth * 0.8, free))) + "px");
-  };
-  fit();
-  sync();
-  track.addEventListener("scroll", sync, { passive: true });
-  window.addEventListener("resize", () => { fit(); sync(); });
-  document.addEventListener("langchange", () => { track.scrollLeft = 0; fit(); sync(); });
-  track.querySelectorAll("img").forEach((img) => img.addEventListener("load", sync, { once: true }));
+
+  // Follow the language toggle while the popup is open
+  document.addEventListener("langchange", () => { if (dlg && dlg.open) fill(); });
 })();

@@ -6,3 +6,6 @@ node_modules/
 # and .last-upload is local state saying which commit was last sent to the server.
 upload.ps1
 .last-upload
+
+# Hallmark design-linter output: before/after records and screenshots
+.hallmark/
