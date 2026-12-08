@@ -1,3 +1,8 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Kept out of this public repo: the upload script holds the FTP host and user name,
+# and .last-upload is local state saying which commit was last sent to the server.
+upload.ps1
+.last-upload
